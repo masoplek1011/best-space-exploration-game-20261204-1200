@@ -1,7 +1,7 @@
 // A tiny static server for game/ (Node 22, standard library only), so the
 // entry can be played locally without a build step:
 //   node serve.ts
-// serves game/ on http://localhost:8080. It answers only files inside
+// serves game/ on port 8080 of this machine. It answers only files inside
 // game/, with the MIME types a browser game needs, and nothing else.
 import { createReadStream, statSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -65,5 +65,5 @@ createServer((request, response) => {
   });
   createReadStream(file).pipe(response);
 }).listen(port, '127.0.0.1', () => {
-  console.log(`game/ is on http://localhost:${port}`);
+  console.log(`serving game/ on port ${port}`);
 });
